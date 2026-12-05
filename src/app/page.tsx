@@ -1,122 +1,51 @@
-import AboutPage from "./components/about/page";
-import ContatoPage from "./components/contato/page";
-import ProjectGird from "./components/projects/ProjectGrid";
-import ServicosPage from "./components/servicos/page";
 import Image from "next/image";
-
+import { FiArrowDownRight } from "react-icons/fi";
+import AboutSection from "./components/about/AboutSection";
+import ContactSection from "./components/contato/ContactSection";
+import ExperienceSection from "./components/experience/ExperienceSection";
+import Footer from "./components/layout/Footer";
+import Header from "./components/layout/Header";
+import ProjectGrid from "./components/projects/ProjectGrid";
+import StackSection from "./components/stack/StackSection";
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#111111] text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(95,76,255,0.18),transparent_35%),radial-gradient(circle_at_right,rgba(95,76,255,0.14),transparent_30%)]" />
-
-      <div className="absolute inset-0 grid grid-cols-12 opacity-20">
-        {Array.from({ length: 12 }).map((_, i) => (
-          <div key={i} className="border-l border-white/10" />
-        ))}
-      </div>
-
-      <header className="relative z-10 border-b border-white/10">
-        <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-10">
-          <Image
-            src="/logo_PEDROLIMADEV_BK.png"
-            alt="Logo Pedro Lima Dev"
-            width={220}
-            height={82}
-            className="h-auto w-[200px] md:w-[220px]"
-            priority
-          />
-
-          <nav className="hidden items-center gap-10 text-sm uppercase tracking-[0.25em] text-white/70 md:flex">
-            <a href="#projetos" className="transition hover:text-white">Projetos</a>
-            <a href="#About" className="transition hover:text-white">Sobre</a>
-            <a href="#servicos" className="transition hover:text-white">Serviços</a>
-            <a href="#contato" className="transition hover:text-white">Contato</a>
-          </nav>
-
-          <a
-            href="#contato"
-            className="rounded-full border border-white/20 px-5 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-white transition hover:border-[#5f4cff] hover:bg-[#5f4cff]"
-          >
-            Falar comigo
-          </a>
-        </div>
-      </header>
-
-      <section className="relative z-10 mx-auto grid min-h-[calc(100vh-96px)] max-w-7xl grid-cols-1 items-center gap-12 px-6 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:px-10">
-        <div className="max-w-2xl">
-          <p className="mb-6 text-xs font-medium uppercase tracking-[0.4em] text-[#7d6bff]">
-            Designer • Front-end • Portfólio
-          </p>
-
-          <h1 className="text-5xl font-black leading-[0.95] tracking-tight md:text-7xl">
-            Desenvolvendo experiências
-            <span className="block text-[#6c5cff]">digitais.</span>
-          </h1>
-
-          <p className="mt-8 max-w-xl text-base leading-8 text-white/70 md:text-lg">
-            Sou desenvolvedor web full-stack, formado pela Kenzie Academy Brasil, com
-            estudos em Sistemas da Informação, Design Gráfico e base técnica em informática.
-            Tenho foco em criar aplicações modernas, intuitivas e eficientes com Next.js,
-            React, TypeScript, Node.js e SQL.
-          </p>
-
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="#projetos"
-              className="rounded-full bg-[#5f4cff] px-7 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white transition hover:scale-[1.02]"
-            >
-              Ver projetos
-            </a>
-            <a
-              href="#sobre"
-              className="rounded-full border border-white/15 px-7 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white/80 transition hover:border-white/40 hover:text-white"
-            >
-              Sobre mim
-            </a>
-          </div>
-
-          <div className="mt-16 flex items-center gap-8 text-xs uppercase tracking-[0.25em] text-white/45">
-            <span>UI Design</span>
-            <span>Branding</span>
-            <span>Websites</span>
-          </div>
-        </div>
-
-        <div className="relative flex min-h-[540px] items-end justify-end lg:min-h-[720px]">
-          <div className="absolute left-0 top-10 h-24 w-24 rounded-full border border-white/15 bg-black/30 backdrop-blur-sm" />
-          <div className="relative z-10 h-[520px] w-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 shadow-2xl backdrop-blur-sm lg:h-[680px]">
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]" />
-
-            <div className="relative z-10 h-[520px] w-full overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl lg:h-[680px]">
-              <Image
-                src="/BG.png"
-                alt="Plano de fundo"
-                fill
-                priority
-                className="object-cover grayscale"
-              />
-
-              <div className="absolute inset-0 bg-black/20" />
-
-              <div className="absolute inset-y-0 left-1/2 flex h-full w-[208%] -translate-x-1/2 items-center justify-center">
-                <Image
-                  src="/Pedro Lima.png"
-                  alt="Pedro Lima"
-                  width={620}
-                  height={780}
-                  priority
-                  className="h-full w-auto object-contain"
-                />
+    <>
+      <Header />
+      <main id="conteudo" tabIndex={-1}>
+        <section className="page-section hero" id="inicio" aria-labelledby="titulo-principal">
+          <div className="shell hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow hero-kicker">Portfólio <span aria-hidden="true" /></p>
+              <div>
+                <h1 id="titulo-principal">Pedro Lima</h1>
+                <p className="hero-role">Desenvolvedor Full Stack <span aria-hidden="true">·</span> Analista de Suporte de TI</p>
+              </div>
+              <p className="hero-lead">Da infraestrutura à interface, construo aplicações web de ponta a ponta.</p>
+              <p className="body-muted">Minha trajetória de 8 anos em tecnologia combina suporte corporativo, redes e desenvolvimento web.</p>
+              <div className="button-group hero-actions">
+                <a className="button button-primary" href="#projetos">Explorar projetos <FiArrowDownRight aria-hidden="true" /></a>
+                <a className="button button-secondary" href="#contato">Entrar em contato</a>
               </div>
             </div>
+            <figure className="hero-frame">
+              <div className="hero-art">
+                <Image src="/portfolio/hero.webp" alt="Retrato editorial de Pedro Lima" fill preload sizes="(min-width: 1280px) 500px, (min-width: 900px) 42vw, 100vw" />
+              </div>
+              <figcaption className="hero-caption">
+                <span className="eyebrow status"><span aria-hidden="true" /> Disponível para conversar</span>
+                <span className="eyebrow hero-caption-detail">Web · APIs · Infraestrutura</span>
+              </figcaption>
+            </figure>
           </div>
-        </div>
-      </section>
-      <ProjectGird />
-      <AboutPage />
-      <ServicosPage />
-      <ContatoPage />
-    </main>
+        </section>
+        <AboutSection />
+        <StackSection />
+        <ProjectGrid />
+        <ExperienceSection />
+        <ContactSection />
+      </main>
+      <Footer />
+    </>
   );
 }
