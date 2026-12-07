@@ -1,12 +1,10 @@
 export type Project = {
-  id: string;
+  slug: "k2p" | "kenzie-hub" | "gdash";
   title: string;
   category: string;
   description: string;
-  slug: string;
-  image: string;
-  featured?: boolean;
-  technologies?: string[];
-  liveUrl?: string;
+  technologies: string[];
   githubUrl?: string;
+  liveUrl?: string;
+  details?: { title: string; text: string }[];
 };

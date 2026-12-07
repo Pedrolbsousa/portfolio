@@ -1,61 +1,76 @@
-type ProjectCardProps = {
-    id: string;
-    title: string;
-    subtitle: string;
-    description: string;
-    featured?: boolean;
-    shape?: "circle" | "square" | "ring";
-};
+import { FaGithub } from "react-icons/fa";
+import { FiArrowRight, FiArrowUpRight, FiCode, FiDatabase, FiGrid, FiLock, FiServer, FiUserCheck } from "react-icons/fi";
+import type { Project } from "../../types/project";
 
-function ProjectShape({ type = "circle" }: { type?: "circle" | "square" | "ring" }) {
-    if (type === "circle") {
-        return <div className="h-24 w-24 rounded-full border border-white/30" />;
-    }
-
-    if (type === "square") {
-        return <div className="h-24 w-24 border border-white/30" />;
-    }
-
+function ProjectPreview({ slug }: { slug: Project["slug"] }) {
+  if (slug === "k2p") {
     return (
-        <div className="h-24 w-24 rounded-full border-[10px] border-white/80 border-t-transparent" />
+      <figure className="project-visual access-visual">
+        <div className="access-panel" aria-hidden="true">
+          <div className="access-panel-header">
+            <span><FiLock /> K2P</span>
+            <span>Portaria</span>
+          </div>
+          <div className="access-panel-body">
+            <div className="access-rail"><FiGrid /><FiUserCheck /><FiDatabase /></div>
+            <div className="access-content">
+              <strong>Controle de acesso</strong>
+              <div className="access-tiles"><span>Moradores</span><span>Visitantes</span></div>
+              <div className="access-history">
+                <span>Histórico de acessos</span>
+                <i /><i /><i />
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption className="eyebrow preview-caption">Ilustração do sistema</figcaption>
+      </figure>
     );
+  }
+
+  if (slug === "kenzie-hub") {
+    return (
+      <div className="project-visual hub-visual" aria-hidden="true">
+        <div className="hub-symbol"><FiCode /></div>
+        <span>Kenzie Hub</span>
+      </div>
+    );
+  }
+
+  return (
+    <figure className="project-visual pipeline-visual">
+      <div className="pipeline-symbols" aria-hidden="true"><FiCode /><FiArrowRight /><FiServer /><FiArrowRight /><FiDatabase /></div>
+      <figcaption className="eyebrow">Coleta · Processamento · Dados</figcaption>
+    </figure>
+  );
 }
 
-export default function ProjectCard({
-    id,
-    title,
-    subtitle,
-    description,
-    shape = "circle",
-}: ProjectCardProps) {
-    return (
-        <article
-            className={`flex flex-row flex-wrap items-center justify-around transition-colors duration-300 hover:bg-[#5f4cff] "bg-transparent"
-                }`}
-        >
-            <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-white/55">{subtitle}</p>
-                <h3 className="mt-2 text-xl font-bold uppercase text-white/80">{title}</h3>
-            </div>
+export default function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
+  const { slug, title, category, description, details, technologies, liveUrl, githubUrl } = project;
+  const headingId = "titulo-projeto-" + slug;
 
-            <span className="text-2xl font-semibold text-white/75">{id}</span>
-
-            <div className="flex items-center justify-center">
-                <ProjectShape type={shape} />
-            </div>
-
-            <div>
-                <p className="max-w-4xl text-xl uppercase tracking-[0.1500000em] text-white/45">
-                    {description}
-                </p>
-
-                <a
-                    href="#"
-                    className="mt-4 inline-flex items-center rounded-full border border-white/20 px-5 py-2 text-sm font-semibold uppercase tracking-[0.2em] text-white hover:bg-white/10"
-                >
-                    Ver case →
-                </a>
-            </div>
-        </article>
-    );
+  return (
+    <article className={"project-card" + (featured ? " project-featured" : "")} aria-labelledby={headingId}>
+      <ProjectPreview slug={slug} />
+      <div className="project-copy">
+        <p className="eyebrow section-label">{category}</p>
+        <h3 id={headingId}>{title}</h3>
+        <p className="body-muted">{description}</p>
+        {details && (
+          <dl className="project-details">
+            {details.map(({ title, text }) => (
+              <div key={title}><dt className="eyebrow">{title}</dt><dd className="body-muted">{text}</dd></div>
+            ))}
+          </dl>
+        )}
+        <ul className="tag-list" aria-label="Tecnologias">{technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+        {(liveUrl || githubUrl) && (
+          <div className="project-links">
+            {liveUrl && <a className="text-link" href={liveUrl} target="_blank" rel="noreferrer" aria-label={"Ver demonstração de " + title}>Demonstração <FiArrowUpRight aria-hidden="true" /></a>}
+            {githubUrl && <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer" aria-label={"Ver repositório de " + title}>GitHub <FaGithub aria-hidden="true" /></a>}
+          </div>
+        )}
+      </div>
+    </article>
+  );
 }

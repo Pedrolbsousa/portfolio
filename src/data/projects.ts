@@ -1,69 +1,33 @@
 import type { Project } from "@/app/types/project";
 
+export const featuredProject: Project = {
+  slug: "k2p",
+  title: "K2P — Controle de acesso",
+  category: "Projeto em destaque",
+  description: "Sistema web de controle de acesso condominial. Reúne cadastros de moradores, unidades e registros da portaria em uma interface.",
+  technologies: ["React", "TypeScript", "Node.js", "PostgreSQL"],
+  details: [
+    { title: "Problema", text: "Centralizar registros de entrada, saída e autorização que antes ficavam dispersos." },
+    { title: "Fluxos do sistema", text: "Cadastro de moradores e unidades, registro de visitantes e consulta ao histórico de acessos." },
+  ],
+};
+
 export const projects: Project[] = [
   {
-    id: "01",
-    title: "Memory Flow",
-    category: "UI Concept",
-    description: "Landing page com direção visual forte, contraste alto e composição editorial moderna.",
-    slug: "memory-flow",
-    image: "/images/projects/project-1.jpg",
-    featured: true,
+    slug: "kenzie-hub",
+    title: "Kenzie Hub",
+    category: "Projeto acadêmico · Front-end",
+    description: "Aplicação web para criar perfis de desenvolvedor e gerenciar as tecnologias em aprendizagem.",
+    technologies: ["React", "JavaScript", "APIs REST"],
+    liveUrl: "https://react-entrega-s2-formulario-de-cadastro-pedrolbsousa.vercel.app/",
+    githubUrl: "https://github.com/Kenzie-Academy-Brasil-Developers/react-entrega-s2-formulario-de-cadastro-Pedrolbsousa",
   },
   {
-    id: "02",
-    title: "Power Grid",
-    category: "Brand System",
-    description: "Sistema visual com blocos modulares, tipografia marcante e presença de marca.",
-    slug: "power-grid",
-    image: "/images/projects/project-2.jpg",
-  },
-  {
-    id: "03",
-    title: "Ride Pulse",
-    category: "Creative Site",
-    description: "Experiência digital com foco em impacto visual, ritmo e navegação imersiva.",
-    slug: "ride-pulse",
-    image: "/images/projects/project-3.jpg",
-  },
-  {
-    id: "04",
-    title: "Appreciate",
-    category: "Portfolio Mock",
-    description: "Conceito visual para apresentar cases, identidade digital e projetos em destaque.",
-    slug: "appreciate",
-    image: "/images/projects/project-4.jpg",
-  },
-];
-export const services = [
-  {
-    title: "Landing Pages e Sites",
-    description:
-      "Criação de páginas modernas, responsivas e bem estruturadas para apresentar marcas, serviços e produtos com visual profissional e foco em conversão.",
-  },
-  {
-    title: "Desenvolvimento Front-end",
-    description:
-      "Interfaces interativas e responsivas com foco em experiência do usuário, componentização, performance e organização visual.",
-  },
-  {
-    title: "Desenvolvimento Full-Stack",
-    description:
-      "Construção de aplicações web completas, conectando front-end, back-end e banco de dados para entregar soluções funcionais de ponta a ponta.",
-  },
-  {
-    title: "APIs e Integrações",
-    description:
-      "Desenvolvimento e consumo de APIs para integrar sistemas, organizar fluxos de dados e ampliar funcionalidades da aplicação.",
-  },
-  {
-    title: "Manutenção e Suporte Web",
-    description:
-      "Correção de bugs, ajustes em interfaces, melhorias em sistemas existentes e apoio técnico para manter aplicações mais estáveis e eficientes.",
-  },
-  {
-    title: "UI para Produtos Digitais",
-    description:
-      "Estruturação visual de interfaces com atenção à clareza, usabilidade e consistência para experiências digitais mais intuitivas.",
+    slug: "gdash",
+    title: "GDASH 2025",
+    category: "Desafio técnico · Full stack",
+    description: "Desafio técnico com uma arquitetura para coletar, processar e visualizar dados meteorológicos. A solução organiza os serviços com Docker e usa filas para trocar mensagens.",
+    technologies: ["React", "NestJS", "Python", "Go", "RabbitMQ", "MongoDB", "Docker"],
+    githubUrl: "https://github.com/Pedrolbsousa/gdash-2025",
   },
 ];
