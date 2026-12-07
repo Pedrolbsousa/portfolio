@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type PointerEvent, useEffect, useRef, useState } from "react";
 
 type Experience = {
   id: string;
@@ -58,33 +58,109 @@ const experience: Experience[] = [
 export default function ExperienceSection() {
   const scrollArea = useRef<HTMLDivElement>(null);
   const timeline = useRef<HTMLOListElement>(null);
+  const [scrollIndex, setScrollIndex] = useState(0);
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const activeIndex = hoverIndex ?? scrollIndex;
+  const lineIndex = Math.max(scrollIndex, activeIndex);
+  const pulsingSegment = Math.max(0, activeIndex - 1);
+
+  function followCursor(event: PointerEvent<HTMLOListElement>) {
+    const viewport = scrollArea.current;
+    if (!viewport || event.pointerType === "touch") return;
+
+    const list = event.currentTarget;
+    const items = Array.from(list.children);
+    const pointedItem = event.target instanceof Element ? event.target.closest("li") : null;
+
+    if (pointedItem?.parentElement === list) {
+      setHoverIndex(items.indexOf(pointedItem));
+      return;
+    }
+
+    const viewportBounds = viewport.getBoundingClientRect();
+    let closestIndex: number | null = null;
+    let closestDistance = Infinity;
+
+    items.forEach((item, index) => {
+      const marker = item.querySelector(".timeline-marker")?.getBoundingClientRect();
+      if (!marker || marker.bottom <= viewportBounds.top || marker.top >= viewportBounds.bottom) return;
+
+      const distance = Math.abs(event.clientY - (marker.top + marker.bottom) / 2);
+      if (distance < closestDistance) {
+        closestIndex = index;
+        closestDistance = distance;
+      }
+    });
+
+    setHoverIndex(closestIndex);
+  }
 
   useEffect(() => {
     const viewport = scrollArea.current;
     const list = timeline.current;
     if (!viewport || !list) return;
 
-    const visibleItems = Array.from(list.children).slice(0, 3);
-    const lastVisibleItem = visibleItems.at(-1);
-    if (!lastVisibleItem) return;
+    const items = Array.from(list.querySelectorAll<HTMLLIElement>(":scope > li"));
+    const lastVisibleItem = items.slice(0, 3).at(-1);
+    const lastItem = items.at(-1);
+    if (!lastVisibleItem || !lastItem) return;
 
     const fitThreeItems = () => {
       const height = lastVisibleItem.getBoundingClientRect().bottom - list.getBoundingClientRect().top;
       viewport.style.setProperty("--timeline-visible-height", `${Math.ceil(height)}px`);
     };
 
-    const observer = new ResizeObserver(fitThreeItems);
+    const followScroll = () => {
+      const { scrollTop, clientHeight } = viewport;
+      const viewportBottom = scrollTop + clientHeight;
+      const scrollDistance = Math.max(1, viewport.scrollHeight - clientHeight);
+      const position = (scrollTop / scrollDistance) * lastItem.offsetTop;
+      const bounds = items.map((item) => ({
+        item,
+        top: item.offsetTop,
+        height: item.offsetHeight,
+      }));
+      const index = bounds.findIndex(({ top }, index) => {
+        const nextItem = bounds[index + 1];
+        return !nextItem || position < (top + nextItem.top) / 2;
+      });
+      setScrollIndex(index);
+
+      for (const { item, top, height } of bounds) {
+        const visibleHeight = Math.min(top + height, viewportBottom) - Math.max(top, scrollTop);
+        const fadeDistance = Math.max(1, Math.min(48, height));
+        const opacity = Math.min(1, Math.max(0, visibleHeight / fadeDistance));
+        const slide = (top < scrollTop ? -12 : 12) * (1 - opacity);
+
+        item.style.setProperty("--timeline-card-opacity", opacity.toFixed(3));
+        item.style.setProperty("--timeline-card-slide", `${slide.toFixed(2)}px`);
+      }
+    };
+
+    const handleScroll = () => {
+      setHoverIndex(null);
+      followScroll();
+    };
+
+    const observer = new ResizeObserver(() => {
+      fitThreeItems();
+      followScroll();
+    });
     observer.observe(list);
-    visibleItems.forEach((item) => observer.observe(item));
+    items.forEach((item) => observer.observe(item));
+    viewport.addEventListener("scroll", handleScroll, { passive: true });
     fitThreeItems();
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      viewport.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
     <section id="experiencia" className="page-section section-muted" aria-labelledby="titulo-experiencia">
       <div className="shell experience-grid">
-        <div className="section-heading">
+        <div className="section-heading" data-scroll-reveal>
           <p className="eyebrow section-label">Experiência profissional</p>
           <h2 id="titulo-experiencia">Linha do tempo</h2>
           <p className="body-muted">Minha trajetória em telecomunicações, manutenção, suporte de TI e desenvolvimento web.</p>
@@ -93,20 +169,35 @@ export default function ExperienceSection() {
         <div
           className="timeline-scroll"
           ref={scrollArea}
+          data-scroll-reveal="right"
           role="region"
           aria-label="Histórico de experiências"
           aria-describedby="orientacao-experiencia"
           tabIndex={0}
         >
-          <ol className="timeline" ref={timeline}>
-            {experience.map(({ id, title, organization, period, detail }) => (
-              <li key={id}>
-                <div className="timeline-heading">
-                  <h3>{title}</h3>
-                  {period && <span className="eyebrow">{period}</span>}
+          <ol
+            className="timeline"
+            ref={timeline}
+            onPointerMove={followCursor}
+            onPointerLeave={() => setHoverIndex(null)}
+          >
+            {experience.map(({ id, title, organization, period, detail }, index) => (
+              <li
+                key={id}
+                data-active={index === activeIndex ? "" : undefined}
+                data-reached={index <= scrollIndex ? "" : undefined}
+                data-line-lit={index < lineIndex ? "" : undefined}
+                data-line-pulse={index === pulsingSegment ? "" : undefined}
+              >
+                <span className="timeline-marker" aria-hidden="true" />
+                <div className="timeline-card">
+                  <div className="timeline-heading">
+                    <h3>{title}</h3>
+                    {period && <span className="eyebrow">{period}</span>}
+                  </div>
+                  <p className="body-muted">{organization}</p>
+                  {detail && <p className="body-muted">{detail}</p>}
                 </div>
-                <p className="body-muted">{organization}</p>
-                {detail && <p className="body-muted">{detail}</p>}
               </li>
             ))}
           </ol>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FiActivity, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { FiActivity, FiMenu, FiX } from "react-icons/fi";
 import { contact, sections } from "@/data/profile";
 import Brand from "./Brand";
 import { getTheme, isMotionReduced, subscribePreferences, toggleMotion, toggleTheme } from "./preferences";
@@ -57,14 +57,26 @@ export default function Header() {
   return (
     <header className="site-header">
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <div className="shell header-row">
+      <div className="shell header-row" data-header-reveal>
         <Brand />
         <nav className="desktop-nav" aria-label="Navegação principal">
           {sections.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
         </nav>
         <div className="header-actions">
-          <button className="icon-button" type="button" aria-label="Tema claro" aria-pressed={theme === "light"} title={theme === "light" ? "Ativar tema escuro" : "Ativar tema claro"} onClick={toggleTheme}>
-            {theme === "light" ? <FiMoon aria-hidden="true" /> : <FiSun aria-hidden="true" />}
+          <button
+            className="theme-switch"
+            type="button"
+            role="switch"
+            aria-label="Modo escuro"
+            aria-checked={theme === "dark"}
+            title={theme === "light" ? "Ativar tema escuro" : "Ativar tema claro"}
+            onClick={toggleTheme}
+          >
+            <span className="theme-switch-track" aria-hidden="true">
+              <span className="theme-switch-clouds" />
+              <span className="theme-switch-stars" />
+              <span className="theme-switch-orb" />
+            </span>
           </button>
           <button className="icon-button" type="button" aria-label="Movimento reduzido" aria-pressed={reduced} title="Alternar movimento reduzido" onClick={toggleMotion}>
             <FiActivity aria-hidden="true" />
@@ -76,7 +88,7 @@ export default function Header() {
           </button>
         </div>
       </div>
-      <nav className="mobile-nav shell" id="mobile-nav" hidden={!menuOpen} aria-label="Navegação móvel">
+      <nav className="mobile-nav shell" id="mobile-nav" hidden={!menuOpen} aria-label="Navegação móvel" data-scroll-reveal="right">
         {sections.map(({ id, label }) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
       </nav>
       <div className="scroll-track" aria-hidden="true"><div ref={progress} /></div>

@@ -22,7 +22,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" action={"mailto:" + contact.email} method="post" encType="text/plain" onSubmit={openEmailDraft}>
+    <form className="contact-form" action={"mailto:" + contact.email} method="post" encType="text/plain" onSubmit={openEmailDraft} data-scroll-reveal="right">
       <div className="contact-fields">
         <label>
           <span className="eyebrow">Nome</span>
