@@ -50,7 +50,7 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
   const headingId = "titulo-projeto-" + slug;
 
   return (
-    <article className={"project-card" + (featured ? " project-featured" : "")} aria-labelledby={headingId}>
+    <article className={"project-card" + (featured ? " project-featured" : "")} aria-labelledby={headingId} data-scroll-reveal>
       <ProjectPreview slug={slug} />
       <div className="project-copy">
         <p className="eyebrow section-label">{category}</p>

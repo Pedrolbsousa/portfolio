@@ -19,20 +19,20 @@ export default function StackSection() {
     <section id="stack" className="page-section section-muted" aria-labelledby="titulo-stack">
       <div className="shell">
         <div className="section-heading stack-heading">
-          <div>
+          <div data-scroll-reveal>
             <h2 id="titulo-stack">Stack técnica</h2>
             <p className="body-muted">Tecnologias que uso para construir e publicar aplicações web.</p>
           </div>
-          <div className="filters" role="group" aria-label="Filtrar tecnologias">
+          <div className="filters" role="group" aria-label="Filtrar tecnologias" data-scroll-reveal="right">
             <button type="button" className="filter-button" aria-controls="stack-groups" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>Todas</button>
             {groups.map(({ id, label }) => (
               <button key={id} type="button" className="filter-button" aria-controls="stack-groups" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
             ))}
           </div>
         </div>
-        <div id="stack-groups" className="stack-grid">
+        <div id="stack-groups" className="stack-grid" data-reveal-stagger>
           {groups.map(({ id, label, icon: Icon, items }) => (
-            <article key={id} className="stack-card" hidden={filter !== "all" && filter !== id}>
+            <article key={id} className="stack-card" data-scroll-reveal hidden={filter !== "all" && filter !== id}>
               <h3><Icon aria-hidden="true" /> {label}</h3>
               <ul className="tag-list">{items.map((item) => <li key={item}>{item}</li>)}</ul>
             </article>
