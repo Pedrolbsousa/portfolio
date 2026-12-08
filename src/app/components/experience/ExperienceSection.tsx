@@ -1,13 +1,13 @@
 "use client";
 
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { type PointerEvent, type ToggleEvent, useEffect, useRef, useState } from "react";
 
 type Experience = {
   id: string;
   title: string;
   organization: string;
   period?: string;
-  detail?: string;
+  detail: string;
 };
 
 const experience: Experience[] = [
@@ -16,36 +16,42 @@ const experience: Experience[] = [
     title: "Assistente de Informática",
     organization: "Sociedade Porvir Científico",
     period: "Desde nov. 2026",
+    detail: "Apoio às rotinas de informática, com atendimento a usuários e suporte no uso de sistemas e equipamentos.",
   },
   {
     id: "cleversystems",
     title: "Técnico de Suporte em TI",
     organization: "CleverSystems Informática e Publicidade",
     period: "Ago. 2024 – out. 2026",
+    detail: "Suporte técnico a usuários, com diagnóstico de falhas e auxílio na configuração de sistemas e equipamentos de TI.",
   },
   {
     id: "positivo",
     title: "Analista de Suporte Júnior",
     organization: "Positivo S+ Soluções em TI",
     period: "Mai. 2022 – jul. 2022",
+    detail: "Atendimento a chamados de suporte de TI, com análise inicial de problemas e orientação aos usuários.",
   },
   {
     id: "s4ti",
     title: "Técnico em Manutenção de Equipamentos de Informática",
     organization: "S4TI – Soluções em Tecnologia",
     period: "Abr. 2021 – set. 2021",
+    detail: "Diagnóstico e manutenção de equipamentos de informática, com identificação de falhas de hardware.",
   },
   {
     id: "dj-informatica",
     title: "Atendente",
     organization: "D&J Soluções em Informática",
     period: "Nov. 2020 – jan. 2021",
+    detail: "Atendimento ao cliente e orientação sobre os serviços de informática oferecidos pela empresa.",
   },
   {
     id: "mr-telecomunicacoes",
     title: "Auxiliar de Instalação e Manutenção",
     organization: "MR Serviços Telecomunicações",
     period: "Out. 2019 – nov. 2019",
+    detail: "Apoio à equipe técnica na instalação e na manutenção de infraestrutura de telecomunicações.",
   },
   {
     id: "estrutural-empreendimentos",
@@ -95,18 +101,37 @@ export default function ExperienceSection() {
     setHoverIndex(closestIndex);
   }
 
+  function showOpenCard(event: ToggleEvent<HTMLDetailsElement>) {
+    const viewport = scrollArea.current;
+    const item = event.currentTarget.parentElement;
+    if (event.newState !== "open" || !viewport || !item) return;
+
+    const { scrollTop, clientHeight } = viewport;
+    const top = item.offsetTop;
+    const bottom = top + item.offsetHeight;
+
+    if (top < scrollTop) {
+      viewport.scrollTop = top;
+    } else if (bottom > scrollTop + clientHeight) {
+      viewport.scrollTop = Math.min(top, bottom - clientHeight);
+    }
+  }
+
   useEffect(() => {
     const viewport = scrollArea.current;
     const list = timeline.current;
     if (!viewport || !list) return;
 
     const items = Array.from(list.querySelectorAll<HTMLLIElement>(":scope > li"));
-    const lastVisibleItem = items.slice(0, 3).at(-1);
+    const visibleSummaries = Array.from(list.querySelectorAll<HTMLElement>(".timeline-summary")).slice(0, 3);
     const lastItem = items.at(-1);
-    if (!lastVisibleItem || !lastItem) return;
+    if (!lastItem) return;
 
     const fitThreeItems = () => {
-      const height = lastVisibleItem.getBoundingClientRect().bottom - list.getBoundingClientRect().top;
+      const { paddingBlockStart, paddingBlockEnd, rowGap } = getComputedStyle(list);
+      const padding = parseFloat(paddingBlockStart) + parseFloat(paddingBlockEnd);
+      const gaps = parseFloat(rowGap) * (visibleSummaries.length - 1);
+      const height = visibleSummaries.reduce((total, summary) => total + parseFloat(getComputedStyle(summary).height), padding + gaps);
       viewport.style.setProperty("--timeline-visible-height", `${Math.ceil(height)}px`);
     };
 
@@ -164,7 +189,7 @@ export default function ExperienceSection() {
           <p className="eyebrow section-label">Experiência profissional</p>
           <h2 id="titulo-experiencia">Linha do tempo</h2>
           <p className="body-muted">Minha trajetória em telecomunicações, manutenção, suporte de TI e desenvolvimento web.</p>
-          <p id="orientacao-experiencia" className="body-muted">Role a lista para ver as {experience.length} experiências.</p>
+          <p id="orientacao-experiencia" className="body-muted">Role a lista para ver as {experience.length} experiências. Selecione um cargo para ler o resumo.</p>
         </div>
         <div
           className="timeline-scroll"
@@ -190,14 +215,16 @@ export default function ExperienceSection() {
                 data-line-pulse={index === pulsingSegment ? "" : undefined}
               >
                 <span className="timeline-marker" aria-hidden="true" />
-                <div className="timeline-card">
-                  <div className="timeline-heading">
-                    <h3>{title}</h3>
-                    {period && <span className="eyebrow">{period}</span>}
-                  </div>
-                  <p className="body-muted">{organization}</p>
-                  {detail && <p className="body-muted">{detail}</p>}
-                </div>
+                <details className="timeline-card" name="historico-experiencias" onToggle={showOpenCard}>
+                  <summary className="timeline-summary">
+                    <span className="timeline-heading">
+                      <span className="timeline-title">{title}</span>
+                      {period && <span className="eyebrow">{period}</span>}
+                    </span>
+                    <span className="body-muted">{organization}</span>
+                  </summary>
+                  <p className="timeline-detail body-muted">{detail}</p>
+                </details>
               </li>
             ))}
           </ol>
