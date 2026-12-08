@@ -1,31 +1,11 @@
 import { FaGithub } from "react-icons/fa";
-import { FiArrowRight, FiArrowUpRight, FiCode, FiDatabase, FiGrid, FiLock, FiServer, FiUserCheck } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiCode, FiDatabase, FiServer } from "react-icons/fi";
 import type { Project } from "../../types/project";
+import K2PPreview from "./K2PPreview";
 
 function ProjectPreview({ slug }: { slug: Project["slug"] }) {
   if (slug === "k2p") {
-    return (
-      <figure className="project-visual access-visual">
-        <div className="access-panel" aria-hidden="true">
-          <div className="access-panel-header">
-            <span><FiLock /> K2P</span>
-            <span>Portaria</span>
-          </div>
-          <div className="access-panel-body">
-            <div className="access-rail"><FiGrid /><FiUserCheck /><FiDatabase /></div>
-            <div className="access-content">
-              <strong>Controle de acesso</strong>
-              <div className="access-tiles"><span>Moradores</span><span>Visitantes</span></div>
-              <div className="access-history">
-                <span>Histórico de acessos</span>
-                <i /><i /><i />
-              </div>
-            </div>
-          </div>
-        </div>
-        <figcaption className="eyebrow preview-caption">Ilustração do sistema</figcaption>
-      </figure>
-    );
+    return <K2PPreview />;
   }
 
   if (slug === "kenzie-hub") {
